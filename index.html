@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JAPAN 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Bebas+Neue&family=Share+Tech+Mono&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--top-h:180px;--drawer-h:210px;--glass-blur:22px;}
+html,body{height:100%;overflow-x:hidden}
+body{font-family:'Noto Sans TC',sans-serif;min-height:100vh;background:#0d1520;}
+
+.bg-photo{
+  position:fixed;inset:0;z-index:0;
+  background:url('index-banner-bg.webp') center center/cover no-repeat;
+}
+.bg-photo::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(8,18,35,0.22) 0%,rgba(8,18,35,0.08) 25%,rgba(8,18,35,0.25) 60%,rgba(8,18,35,0.70) 100%);
+}
+.bg-photo::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at center,transparent 35%,rgba(4,10,20,0.50) 100%);
+}
+.bg-mist{
+  position:fixed;bottom:0;left:0;right:0;height:35%;z-index:1;
+  background:linear-gradient(to top,rgba(180,205,230,0.10) 0%,transparent 100%);
+  pointer-events:none;
+}
+
+.header{
+  position:relative;z-index:10;
+  text-align:center;
+  padding:60px 20px 16px;
+}
+.header .eyebrow{
+  font-family:'Share Tech Mono',monospace;
+  font-size:12px;letter-spacing:.65em;
+  color:rgba(210,230,255,0.60);
+  text-transform:uppercase;margin-bottom:20px;
+  text-shadow:0 1px 8px rgba(0,0,0,0.4);
+}
+.header h1{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(52px,11vw,88px);
+  letter-spacing:.18em;
+  line-height:1.15;
+  padding-bottom:8px;
+  background:linear-gradient(
+    90deg,
+    #a8c8e8 0%,
+    #cce0f5 8%,
+    #e8f4ff 15%,
+    #ffffff 22%,
+    #f0f8ff 28%,
+    #b8d8f0 38%,
+    #7ab0d8 50%,
+    #b8d8f0 62%,
+    #e8f4ff 72%,
+    #ffffff 78%,
+    #d0e8f8 85%,
+    #a0c4e0 92%,
+    #a8c8e8 100%
+  );
+  background-size:250% auto;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  animation:liquidShine 4s linear infinite;
+  filter:drop-shadow(0 0 22px rgba(140,200,255,0.32)) drop-shadow(0 2px 8px rgba(0,0,0,0.28));
+}
+@keyframes liquidShine{
+  0%  {background-position:200% center;}
+  100%{background-position:-50% center;}
+}
+.header .sub{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;font-weight:300;font-size:16px;
+  color:rgba(210,230,255,0.65);letter-spacing:.22em;margin-top:18px;
+  text-shadow:0 1px 8px rgba(0,0,0,0.5);
+}
+.header-rule{
+  width:48px;height:1px;margin:22px auto 0;
+  background:linear-gradient(90deg,transparent,rgba(200,220,255,0.45),transparent);
+}
+
+.stage{
+  position:relative;z-index:10;
+  display:flex;align-items:flex-start;justify-content:center;
+  gap:clamp(20px,3vw,48px);
+  padding:40px clamp(12px,5vw,80px) 100px;
+}
+
+.card{
+  position:relative;width:clamp(220px,23vw,268px);flex-shrink:0;
+  cursor:pointer;overflow:visible;-webkit-tap-highlight-color:transparent;
+  transition:transform .55s cubic-bezier(.16,1,.3,1);
+}
+.card:hover,.card.active{z-index:10;}
+@media(hover:hover){.card:hover{transform:translateY(-14px);}}
+.card.active{transform:translateY(-14px);}
+.stage:has(.card:hover) .card:not(:hover) .card-top-panel,
+.stage:has(.card.active) .card:not(.active) .card-top-panel{opacity:.40;transform:scale(.965);}
+
+.card-top-panel{
+  position:relative;height:var(--top-h);z-index:2;overflow:hidden;
+  background:rgba(255,255,255,0.07);
+  backdrop-filter:blur(var(--glass-blur)) saturate(180%) brightness(1.08);
+  -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(180%) brightness(1.08);
+  border:1px solid rgba(255,255,255,0.20);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  transition:background .45s ease,border-color .45s ease,box-shadow .45s ease,opacity .4s ease,transform .5s cubic-bezier(.16,1,.3,1);
+}
+.card-top-panel::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;z-index:3;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.50) 40%,rgba(255,255,255,0.60) 50%,rgba(255,255,255,0.50) 60%,transparent);
+}
+.card-top-panel::after{
+  content:'';position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:linear-gradient(135deg,rgba(255,255,255,0.09) 0%,transparent 40%,rgba(255,255,255,0.03) 60%,rgba(180,210,255,0.05) 100%);
+}
+.card-icon{
+  width:38px;height:38px;stroke:rgba(255,255,255,0.88);fill:none;
+  stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;
+  position:relative;z-index:2;
+  filter:drop-shadow(0 1px 6px rgba(150,200,255,0.38));
+  transition:stroke .4s ease,transform .5s cubic-bezier(.16,1,.3,1),filter .4s ease;
+}
+.card-label{
+  font-family:'Noto Sans TC',sans-serif;font-weight:500;font-size:14px;
+  color:rgba(255,255,255,0.90);letter-spacing:.18em;
+  position:relative;z-index:2;text-shadow:0 1px 8px rgba(0,0,0,0.3);
+  transition:color .4s ease;
+}
+.card-id{
+  font-family:'Share Tech Mono',monospace;font-size:9px;
+  color:rgba(200,220,255,0.32);letter-spacing:.18em;
+  transition:opacity .3s;position:absolute;bottom:14px;z-index:2;
+}
+.card:hover .card-top-panel,.card.active .card-top-panel{
+  background:rgba(255,255,255,0.13);border-color:rgba(255,255,255,0.36);
+  box-shadow:0 8px 32px rgba(0,0,0,0.18),0 2px 8px rgba(0,0,0,0.12),
+    inset 0 1px 0 rgba(255,255,255,0.28),inset 0 -1px 0 rgba(255,255,255,0.05);
+}
+.card:hover .card-icon,.card.active .card-icon{
+  stroke:rgba(255,255,255,1);transform:scale(1.08) translateY(-2px);
+  filter:drop-shadow(0 2px 12px rgba(180,220,255,0.65));
+}
+.card:hover .card-label,.card.active .card-label{
+  color:#fff;text-shadow:0 0 20px rgba(180,220,255,0.55),0 1px 8px rgba(0,0,0,0.3);
+}
+.card:hover .card-id,.card.active .card-id{opacity:0;}
+
+.card-drawer{
+  position:absolute;top:var(--top-h);left:0;width:100%;height:var(--drawer-h);
+  z-index:1;pointer-events:none;
+  background:rgba(235,242,252,0.80);
+  backdrop-filter:blur(28px) saturate(160%);
+  -webkit-backdrop-filter:blur(28px) saturate(160%);
+  border:1px solid rgba(255,255,255,0.42);border-top:none;
+  opacity:0;transform:translateY(-12px);clip-path:inset(0 0 100% 0);
+  transition:transform .48s cubic-bezier(.16,1,.3,1),clip-path .48s cubic-bezier(.16,1,.3,1),opacity .38s ease,box-shadow .45s ease;
+}
+.card-drawer::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.55),transparent);
+}
+.card-drawer-inner{
+  height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:16px;padding:0 28px;text-align:center;overflow:hidden;
+}
+.card-desc{
+  font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:400;
+  font-size:13.5px;color:#2a3550;line-height:1.85;letter-spacing:.03em;
+}
+.card-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:7px 24px;border:1px solid rgba(40,60,120,0.26);
+  background:rgba(40,70,140,0.05);color:#2a3a70;
+  font-size:10px;font-family:'Share Tech Mono',monospace;font-weight:400;
+  cursor:pointer;text-decoration:none;letter-spacing:.14em;border-radius:0;
+  transition:all .28s ease;
+}
+.card-btn:hover{
+  background:rgba(30,50,110,0.86);border-color:rgba(30,50,110,0.88);
+  color:rgba(210,230,255,0.95);box-shadow:0 4px 16px rgba(20,40,100,0.22);
+}
+.card:hover .card-drawer,.card.active .card-drawer{
+  transform:translateY(0);clip-path:inset(0 0 0% 0);opacity:1;pointer-events:auto;
+  box-shadow:0 20px 48px rgba(0,0,0,0.20),0 8px 20px rgba(0,0,0,0.12);
+}
+
+@media(min-width:701px) and (max-width:1024px){
+  .stage{gap:clamp(14px,2vw,32px);padding:36px clamp(10px,4vw,48px) 90px;}
+  .card{width:clamp(190px,26vw,248px);}
+}
+@media(max-width:700px){
+  :root{--top-h:80px;--drawer-h:148px;--glass-blur:16px;}
+  .stage{flex-direction:column;align-items:center;padding:20px 16px 80px;gap:18px;}
+  .card{width:min(370px,92vw);transform:none!important;}
+  .stage:has(.card.active) .card:not(.active) .card-top-panel{opacity:.55;transform:none;}
+  .card-top-panel{flex-direction:row;justify-content:flex-start;gap:16px;padding:0 22px;}
+  .card-icon{width:26px;height:26px;}
+  .card-label{font-size:13px;letter-spacing:.12em;}
+  .card-id{display:none;}
+  .card-drawer{
+    position:relative;top:0;left:0;width:100%;height:0;overflow:hidden;
+    margin-top:-1px;opacity:0;pointer-events:none;
+    clip-path:none!important;transform:none!important;
+    transition:height .42s cubic-bezier(.16,1,.3,1),opacity .32s ease,box-shadow .4s ease;
+  }
+  .card.active .card-drawer{
+    height:var(--drawer-h);opacity:1;pointer-events:auto;
+    box-shadow:0 10px 24px rgba(0,0,0,0.18),0 4px 8px rgba(0,0,0,0.10);
+  }
+  .card-drawer-inner{height:var(--drawer-h);padding:0 22px;}
+  .card-desc{font-size:13px;}
+}
+@media(min-width:1400px){
+  .card{width:clamp(268px,18vw,320px);}
+  :root{--top-h:195px;--drawer-h:220px;}
+}
+</style>
+</head>
+<body>
+
+<div class="bg-photo"></div>
+<div class="bg-mist"></div>
+
+<div class="header">
+  <div class="eyebrow">JAPAN · 2027</div>
+  <h1>越後湯澤</h1>
+  <div class="sub">2027 / 1 / 7 &nbsp;—&nbsp; 2027 / 1 / 11</div>
+  <div class="header-rule"></div>
+</div>
+
+<div class="stage" id="stage">
+  <div class="card" id="c1">
+    <div class="card-top-panel">
+      <div class="card-id">TRANSPORT</div>
+      <svg class="card-icon" viewBox="0 0 24 24">
+        <rect x="4" y="3" width="16" height="13" rx="0"/>
+        <path d="M4 10h16"/><path d="M9 17l-2 4M15 17l2 4"/>
+        <circle cx="9" cy="6.5" r="1"/><circle cx="15" cy="6.5" r="1"/>
+      </svg>
+      <div class="card-label">交通資訊</div>
+    </div>
+    <div class="card-drawer">
+      <div class="card-drawer-inner">
+        <p class="card-desc">新幹線・巴士・接駁車<br>詳細交通路線與時刻表</p>
+        <a class="card-btn" href="#transport">READ MORE</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" id="c2">
+    <div class="card-top-panel">
+      <div class="card-id">ITINERARY</div>
+      <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="4" width="18" height="18" rx="0"/>
+        <line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/>
+        <line x1="3" y1="10" x2="21" y2="10"/>
+        <line x1="8" y1="15" x2="14" y2="15"/><line x1="8" y1="18" x2="12" y2="18"/>
+      </svg>
+      <div class="card-label">每日行程</div>
+    </div>
+    <div class="card-drawer">
+      <div class="card-drawer-inner">
+        <p class="card-desc">1/7 — 1/11<br>五天四夜完整行程規劃</p>
+        <a class="card-btn" href="#itinerary">READ MORE</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" id="c3">
+    <div class="card-top-panel">
+      <div class="card-id">HOTELS</div>
+      <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 22V8l9-6 9 6v14"/>
+        <path d="M9 22v-6h6v6"/>
+        <rect x="9" y="9" width="2" height="2"/><rect x="13" y="9" width="2" height="2"/>
+      </svg>
+      <div class="card-label">住宿資訊</div>
+    </div>
+    <div class="card-drawer">
+      <div class="card-drawer-inner">
+        <p class="card-desc">溫泉旅館・雪景套房<br>訂房資訊與設施介紹</p>
+        <a class="card-btn" href="#hotel">READ MORE</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* 手機觸控 */
+const cards = document.querySelectorAll('.card');
+cards.forEach(card => {
+  card.addEventListener('click', function(e){
+    if(e.target.closest('.card-btn')) return;
+    const isActive = this.classList.contains('active');
+    cards.forEach(c => c.classList.remove('active'));
+    if(!isActive) this.classList.add('active');
+  });
+});
+document.addEventListener('click', function(e){
+  if(!e.target.closest('.card')) cards.forEach(c => c.classList.remove('active'));
+});
+</script>
+</body>
+</html>
